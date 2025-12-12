@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></section>
+
+
+
+    <script>
+        let fetchProducts = async () => {
+            try {
+                let myResponse = await fetch("https://dummyjson.com/products?limit=19");
+                let Myproducts = await myResponse.json();
+
+               
+                Myproducts.products.forEach(element => {
+
+                    let div = document.createElement('div');
+
+                    div.innerHTML = `
+                        
+  <div>
+      <img src="${element.images[0]}" alt="Product Image">
+
+      <h2 class="font-[#40px] font-extrabold mb-2 text-center">${element.title}</h2>
+      <h5 class="font-bold mb-2">Description</h5>
+      <p class="mb-2">${element.description}</p>
+      <p>${element.category} (Category)</p>
+  </div>
+`
+
+                   
+
+                    document.querySelector('section').appendChild(div);
+                });
+
+            } catch (error) {
+                console.log(error);
+            }
+        }
+
+        fetchProducts();
+    </script>
+</body>
+</html>
